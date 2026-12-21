@@ -602,7 +602,7 @@ function hubTab3(){
       <p class="sub" style="margin:0 0 12px">Copy a 4-line recap into Slack or email. It leaves out login links and device names so it is safe to forward.</p>
       <div class="paste" style="margin:0 0 14px">${held ? "Summary paused until the 3 items on Step 1 are fixed." : "Automox, last 90 days\nPatch compliance: 96.1%\nPatches applied: 8,940. Vulnerabilities remediated: 1,428.\nEstimated manual work avoided: about 182 hours."}</div>
       ${held ? `<button class="btn ghost" disabled>Summary paused until fixed</button>` : `<button class="btn" id="copyInline">Copy to clipboard</button>`}
-      <div class="sub" style="margin-top:12px">Executive recipient: <strong>Jordan Lee, CIO</strong> · <button class="link" data-toast="Opens contact settings">Change</button><br><span style="color:#475569">Only sent after you confirm or enable quarterly auto-send.</span></div>
+      <div class="sub" style="margin-top:12px">Executive recipient: <strong>Jordan Lee, CIO</strong> · <button class="link" data-toast="Opens contact settings">Change</button><br><span style="color:#475569"></span></div>
     </div>
     <div class="card">
       <h3><span>Audit evidence & exports</span>${pin("audit")}</h3>
