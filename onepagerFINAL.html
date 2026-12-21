@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Lifecycle Program One-Pager (Interactive)</title>
+<style>
+  :root {
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --border: #e2e6ea;
+    --text: #1c242b;
+    --muted: #5a6772;
+    --teal: #1d5b68;
+    --teal-light: #ebf3f5;
+    --sage: #3f6a58;
+    --sage-light: #eef4f1;
+    --plum: #5c4666;
+    --plum-light: #f3eff5;
+    --terra: #b85c38;
+    --terra-light: #faf0ec;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 18px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--text);
+    flex-shrink: 0;
+  }
+
+  .title-block h1 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .title-block p {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .metrics-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .metric-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .metric-pill.target {
+    background: var(--terra-light);
+    border-color: #e6c6b8;
+    color: var(--terra);
+  }
+
+  .hint-pill {
+    font-size: 0.66rem;
+    color: var(--muted);
+    background: #eef1f3;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+  }
+
+  /* Main Matrix */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-rows: auto repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 8px;
+    min-height: 0;
+  }
+
+  .col-headers {
+    display: grid;
+    grid-template-columns: 112px repeat(3, 1fr);
+    gap: 7px;
+    align-items: end;
+  }
+
+  .col-head {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    padding: 0 5px 1px;
+  }
+
+  .col-head span {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #7c8791;
+  }
+
+  .pillar-row {
+    display: grid;
+    grid-template-columns: 112px repeat(3, 1fr);
+    gap: 7px;
+    min-height: 0;
+  }
+
+  .pillar-label {
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pillar-label small {
+    font-size: 0.62rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    opacity: 0.88;
+    margin-top: 3px;
+    line-height: 1.2;
+  }
+
+  .p-prove .pillar-label { background: var(--teal); }
+  .p-adopt .pillar-label { background: var(--sage); }
+  .p-connect .pillar-label { background: var(--plum); }
+
+  .cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    justify-content: flex-start;
+    overflow-y: auto;
+    min-height: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd3da transparent;
+  }
+
+  .cell::-webkit-scrollbar {
+    width: 4px;
+  }
+  .cell::-webkit-scrollbar-thumb {
+    background-color: #cbd3da;
+    border-radius: 4px;
+  }
+
+  .cell.empty {
+    background: transparent;
+    border: 1px dashed #d7dce0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9aa4ad;
+    font-size: 0.66rem;
+    overflow: hidden;
+  }
+
+  .card {
+    background: #fcfcfd;
+    border: 1px solid #e4e8ec;
+    border-left: 3px solid var(--teal);
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 0.66rem;
+    line-height: 1.18;
+    flex-shrink: 0;
+  }
+
+  .p-adopt .card { border-left-color: var(--sage); }
+  .p-connect .card { border-left-color: var(--plum); }
+
+  .card.clickable {
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+
+  .card.clickable:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    border-color: #c5ced6;
+    background: #ffffff;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-title {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 0.69rem;
+  }
+
+  .badge {
+    font-size: 0.57rem;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 10px;
+    background: #eef1f3;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .card.clickable .badge {
+    background: var(--terra-light);
+    color: var(--terra);
+    border: 1px dashed #dfb5a3;
+  }
+
+  .card-meta {
+    color: var(--muted);
+    font-size: 0.61rem;
+    margin-top: 1px;
+  }
+
+  .card-desc {
+    color: #36414b;
+    font-size: 0.62rem;
+    margin-top: 1px;
+  }
+
+  /* Footer Guardrails */
+  footer {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    flex-shrink: 0;
+  }
+
+  .guard-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--text);
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 0.64rem;
+    line-height: 1.25;
+  }
+
+  .guard-box.clickable {
+    cursor: pointer;
+    transition: box-shadow 0.12s ease, transform 0.12s ease;
+  }
+
+  .guard-box.clickable:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  }
+
+  .guard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+
+  .guard-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.63rem;
+    color: var(--text);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 28, 34, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    width: 100%;
+    max-width: 540px;
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    animation: popIn 0.14s ease-out;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .modal-header {
+    padding: 14px 18px;
+    background: #f4f6f8;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-header h2 {
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .close-btn {
+    background: transparent;
+    border: 1px solid #cbd3da;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    color: var(--muted);
+  }
+
+  .close-btn:hover { background: #e8ecef; color: var(--text); }
+
+  .modal-body {
+    padding: 16px 18px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #2c353d;
+  }
+
+  .modal-body ul {
+    margin: 8px 0 8px 18px;
+  }
+
+  .modal-body li {
+    margin-bottom: 5px;
+  }
+
+  .modal-body .callout {
+    background: var(--terra-light);
+    border-left: 3px solid var(--terra);
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin-top: 10px;
+    font-size: 0.78rem;
+  }
+
+  @media print {
+    @page { size: landscape; margin: 0.3in; }
+    body { height: auto; overflow: visible; padding: 0; background: #fff; }
+    .hint-pill { display: none; }
+    .cell { overflow: visible; }
+    .modal-backdrop { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-block">
+    <h1>Customer Lifecycle Program One-Pager</h1>
+    <p>Day 90 onward through multi-year renewal • Built on existing stack (Segment → ChurnZero + Chameleon + Fullstory) • Zero new headcount</p>
+  </div>
+  <div class="metrics-bar">
+    <span class="hint-pill">Click dashed items for details</span>
+    <span class="metric-pill">Baseline: 69% 3-Yr Retention</span>
+    <span class="metric-pill target">Target: 73–75% (12–18 mo directional)</span>
+  </div>
+</header>
+
+<main>
+  <div class="col-headers">
+    <div></div>
+    <div class="col-head">Every Month <span>Adoption &amp; capability growth</span></div>
+    <div class="col-head">Every Quarter <span>Ongoing value proof</span></div>
+    <div class="col-head">Specific Moments in Time <span>Key lifecycle transitions</span></div>
+  </div>
+
+  <!-- PROVE VALUE -->
+  <div class="pillar-row p-prove">
+    <div class="pillar-label">
+      Prove Value
+      <small>Outcomes-first before renewal window</small>
+    </div>
+    <div class="cell empty"></div>
+    <div class="cell">
+      <div class="card clickable" onclick="openModal('valueHub')">
+        <div class="card-top">
+          <span class="card-title">Quarterly Value Hub</span>
+          <span class="badge">6 metrics + rules ↗</span>
+        </div>
+        <div class="card-meta">Chameleon modal • Admin</div>
+        <div class="card-desc">90-day outcomes &amp; copyable CIO summary.</div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Quarterly Notification</span>
+          <span class="badge">Inactive only</span>
+        </div>
+        <div class="card-meta">Plain-text email (no login link) • Non-logins</div>
+        <div class="card-desc">Pulls inactive admins back into the console.</div>
+      </div>
+      <div class="card clickable" onclick="openModal('execBrief')">
+        <div class="card-top">
+          <span class="card-title">Executive Brief</span>
+          <span class="badge">4 outcomes ↗</span>
+        </div>
+        <div class="card-meta">Email (no link) • Exec sponsor (admin CC’d)</div>
+        <div class="card-desc">Keeps buyer informed pre-renewal if gate passes.</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Day-90 Baseline</span>
+          <span class="badge">Internal</span>
+        </div>
+        <div class="card-meta">Data warehouse • No customer touch</div>
+        <div class="card-desc">Starting point for all future value reports.</div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">AM Account Brief</span>
+          <span class="badge">180 &amp; 90d</span>
+        </div>
+        <div class="card-meta">Automated report • Account Manager (AM)</div>
+        <div class="card-desc">Same value report, timed to renewal window.</div>
+      </div>
+      <div class="card clickable" onclick="openModal('gateFail')">
+        <div class="card-top">
+          <span class="card-title">Gate-Fail Queue</span>
+          <span class="badge">Playbooks &amp; triage ↗</span>
+        </div>
+        <div class="card-meta">Internal-only task • Digital CSM</div>
+        <div class="card-desc">Resolves gaps async before report hits buyer.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADOPT & EDUCATE -->
+  <div class="pillar-row p-adopt">
+    <div class="pillar-label">
+      Adopt &amp; Educate
+      <small>Existing content, targeted by usage</small>
+    </div>
+    <div class="cell">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Monthly Spotlight</span>
+          <span class="badge">Existing lesson</span>
+        </div>
+        <div class="card-meta">In-console guide → University • Fit admins</div>
+        <div class="card-desc">Drives advanced capability adoption.</div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Monthly Session</span>
+          <span class="badge">Webinar</span>
+        </div>
+        <div class="card-meta">Console invite • Admins</div>
+        <div class="card-desc">Walkthrough of spotlight via existing webinars.</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Turn-This-On-Next Tile</span>
+          <span class="badge">In Hub</span>
+        </div>
+        <div class="card-meta">In Value Hub • Admin</div>
+        <div class="card-desc">Persists until capability is used or dismissed.</div>
+      </div>
+      <div class="card clickable" onclick="openModal('patchAi')">
+        <div class="card-top">
+          <span class="card-title">Patch AI Nudge</span>
+          <span class="badge">Example prompt ↗</span>
+        </div>
+        <div class="card-meta">Conditional in-console prompt • Admin</div>
+        <div class="card-desc">Suggests 1 live question from environment state.</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">New-Admin Welcome</span>
+          <span class="badge">20-min path</span>
+        </div>
+        <div class="card-meta">Chameleon guide • Inherited/new admin</div>
+        <div class="card-desc">Quick ramp &amp; executive sponsor confirmation.</div>
+      </div>
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Next-Level &amp; Refresher</span>
+          <span class="badge">Yr 2 / 2x yr</span>
+        </div>
+        <div class="card-meta">In-console prompt → University • Admin</div>
+        <div class="card-desc">Basics-to-advanced path &amp; release refreshers.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAY CONNECTED -->
+  <div class="pillar-row p-connect">
+    <div class="pillar-label">
+      Stay Connected
+      <small>Multi-thread &amp; catch turnover early</small>
+    </div>
+    <div class="cell empty">Monthly newsletter stays separate (22% open)</div>
+    <div class="cell empty">No quarterly nag emails</div>
+    <div class="cell">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">Day-90 Prompt</span>
+          <span class="badge">In-console</span>
+        </div>
+        <div class="card-meta">Chameleon prompt • Admin</div>
+        <div class="card-desc">Add second admin &amp; confirm exec sponsor.</div>
+      </div>
+      <div class="card clickable" onclick="openModal('execCapture')">
+        <div class="card-top">
+          <span class="card-title">Exec Sponsor Capture</span>
+          <span class="badge">3-layer process ↗</span>
+        </div>
+        <div class="card-meta">Internal • Sales / Implementation / In-console</div>
+        <div class="card-desc">Captures buyer contact at close &amp; handoff.</div>
+      </div>
+      <div class="card clickable" onclick="openModal('bounceReply')">
+        <div class="card-top">
+          <span class="card-title">Bounce or Reply</span>
+          <span class="badge">Mailbox routing ↗</span>
+        </div>
+        <div class="card-meta">Shared mailbox • Digital CSM / ops task</div>
+        <div class="card-desc">Hard bounce triggers task to find new contact.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="guard-box">
+    <div class="guard-head">
+      <span class="guard-title">Data Stack &amp; Flow</span>
+      <span class="badge">Low-lift config</span>
+    </div>
+    Segment as hub • Warehouse quarterly rollups feed ChurnZero (gating, health) &amp; Chameleon (overlays) • Fullstory UX replay.
+  </div>
+  <div class="guard-box clickable" onclick="openModal('gateChecks')">
+    <div class="guard-head">
+      <span class="guard-title">Three Automated Gate Checks</span>
+      <span class="badge" style="background:var(--terra-light);color:var(--terra);border:1px dashed #dfb5a3;">Full rules ↗</span>
+    </div>
+    1. <strong>Floor:</strong> Above bottom quartile • 2. <strong>Trend:</strong> ≤1 metric slipped • 3. <strong>Context:</strong> No CRM risk flag.
+  </div>
+  <div class="guard-box clickable" onclick="openModal('capacityRules')">
+    <div class="guard-head">
+      <span class="guard-title">Capacity &amp; Operating Rules</span>
+      <span class="badge" style="background:var(--terra-light);color:var(--terra);border:1px dashed #dfb5a3;">See details ↗</span>
+    </div>
+    Max 1 program email/mo cap • Managed ($25K+) route to CSM/AM.
+  </div>
+</footer>
+
+<!-- Modal Container -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h2 id="modalTitle">Details</h2>
+      <button class="close-btn" onclick="closeModal()">Close (Esc)</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  const modalData = {
+    execBrief: {
+      title: "Executive Brief — 4 Aggregate Outcomes",
+      html: `
+        <p>Only sends automatically when <strong>all three gate checks pass</strong>. Plain-text email with <strong>no login link</strong>, sent to the executive sponsor with the admin CC’d.</p>
+        <ul>
+          <li><strong>Patch compliance %</strong> (aggregate 90-day trend)</li>
+          <li><strong>Patches applied</strong> (total completed in quarter)</li>
+          <li><strong>Vulnerabilities remediated</strong> (count resolved)</li>
+          <li><strong>Estimated admin time saved</strong> (hours reclaimed)</li>
+        </ul>
+        <div class="callout">
+          <strong>Security wording rule:</strong> Outcomes-only. No unpatched device counts, CVE-level data, or device-level vulnerability detail ever leaves the console in an email.
+        </div>
+      `
+    },
+    valueHub: {
+      title: "Quarterly Value Hub — 6 Metrics & Scope",
+      html: `
+        <p>Flagship Chameleon in-console experience (launcher positioned clear of existing widgets). Includes a one-click <strong>Copy Summary</strong> button so admins can push value upward from Day 1.</p>
+        <ul>
+          <li><strong>Six CS platform metrics:</strong> Patch compliance, patches applied, vulnerabilities remediated, time saved, patch policy success rate, and device coverage.</li>
+          <li><strong>V1 Scope:</strong> Value Hub, copy-summary button, Turn-This-On-Next tile, Patch AI nudge, and “was this useful?” sentiment pulse.</li>
+          <li><strong>V2 Fast-Follow:</strong> Default Analytics board, usage-based refresher routing, and Patch AI fed directly with quarterly rollup context.</li>
+        </ul>
+      `
+    },
+    patchAi: {
+      title: "Patch AI Nudge — V1 Low-Lift Prompt",
+      html: `
+        <p>A conditional in-console prompt surfaced when live environment state flags a quick win. Designed for V1 with <strong>zero Segment-to-Patch backend wiring</strong>.</p>
+        <div class="callout">
+          <strong>Example prompt:</strong> “Your device coverage is 98.6%—ask Patch AI: <em>Which unmanaged devices haven’t checked in over the past 14 days?</em>”
+        </div>
+        <p style="margin-top:8px;">Drives adoption of an existing AI workflow without overpromising custom LLM engineering in V1.</p>
+      `
+    },
+    gateFail: {
+      title: "Gate-Fail Queue — Automated Playbooks & Digital CSM Triage",
+      html: `
+        <p>Runs on an ongoing <strong>90-day cycle anchored to each customer's sign date</strong>, naturally pacing work for ICs instead of clustering strictly around upcoming renewals. The goal is to build digital playbooks for common issue groups so problems are resolved asynchronously before a report surfaces a major gap:</p>
+        <ul>
+          <li><strong>Self-serve / Bulk automation (~90% target):</strong> Automated playbooks using in-console "fix-it" prompts and University links to resolve the biggest groups of issues with zero human touch.</li>
+          <li><strong>1:1 Digital CSM Queue (~10% cap):</strong> Strictly reserved for accounts that fail the gate in a unique or tailored way that cannot be resolved through bulk automation and requires a real conversation. Managed accounts ($25K+) route directly to CSM/AM.</li>
+        </ul>
+      `
+    },
+    execCapture: {
+      title: "Executive Sponsor Capture — 3-Layer Fallback",
+      html: `
+        <p>Because 41% of accounts turn over their admin or buyer by Year 3, sponsor capture can’t rely on a single handoff:</p>
+        <ul>
+          <li><strong>Layer 1 — Sales:</strong> Capture exec sponsor at deal close and handoff (cross-functional ask to partner with Sales leadership).</li>
+          <li><strong>Layer 2 — Implementation:</strong> Second line of defense during onboarding if Sales leaves the field blank.</li>
+          <li><strong>Layer 3 — In-console:</strong> Day-90 prompt and new-admin welcome catch gaps and turnover later; copy-summary button lets admins share upward from Day 1.</li>
+        </ul>
+      `
+    },
+    bounceReply: {
+      title: "Bounce or Reply — Monitored Shared Mailbox",
+      html: `
+        <p>Executive emails are sent from a <strong>monitored shared mailbox</strong> (never a personal outbox) with <code>Reply-To</code> set to the same address.</p>
+        <ul>
+          <li><strong>Why:</strong> ChurnZero sends auto-replies to the sending address and human replies to Reply-To, so both land where a person can see them.</li>
+          <li><strong>Actionable signals:</strong> Hard bounces and “no longer with the company” replies count as a failed Context check and open a task to find the new contact.</li>
+          <li><strong>Ignored:</strong> Out-of-office replies and silence (most executives will not reply; silence is not a risk signal).</li>
+        </ul>
+      `
+    },
+    gateChecks: {
+      title: "Three Automated Gate Checks & Routing",
+      html: `
+        <p>Thresholds are set from Automox’s own data on the first run:</p>
+        <ul>
+          <li><strong>Floor (Day 1):</strong> All six metrics present and above the bottom quartile of Automox accounts.</li>
+          <li><strong>Trend (Warehouse sync):</strong> No more than one metric slipped past the margin vs. last quarter.</li>
+          <li><strong>Context (Day 1):</strong> Account-level CRM risk or escalation flags.</li>
+        </ul>
+        <div class="callout">
+          <strong>Routing:</strong> All 3 pass → auto-send + AM heads-up task. Floor/Trend fail → held + console fix list (digital playbook / Digital CSM queue). Context fail → held + internal playbooks activated.
+        </div>
+      `
+    },
+    capacityRules: {
+      title: "Capacity & Operating Rules",
+      html: `
+        <ul>
+          <li><strong>Email is a cap, not a quota:</strong> Max 1 program email/month. Active admins already get the monthly newsletter (22% open) and see everything in-console, so we only email non-logins.</li>
+          <li><strong>Team sizing:</strong> Sized for the existing lean team (Director + Digital CSM + CX Enablement &amp; Programs Manager). First 2 quarters of hold rate and queue size provide data to justify any future headcount.</li>
+          <li><strong>Managed accounts ($25K+):</strong> Receive the same Value Hub report routed directly to their CSM/AM.</li>
+        </ul>
+      `
+    }
+  };
+
+  function openModal(key) {
+    const data = modalData[key];
+    if (!data) return;
+    document.getElementById('modalTitle').textContent = data.title;
+    document.getElementById('modalBody').innerHTML = data.html;
+    document.getElementById('modalBackdrop').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>
