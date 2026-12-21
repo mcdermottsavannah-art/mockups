@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterly Value program: clickable mockup</title>
+<style>
+:root{
+  --nav:#111827;--navhover:#1f2937;--bg:#f3f5f8;--card:#fff;--ink:#111827;--mute:#6b7280;
+  --line:#e5e7eb;--accent:#0f766e;--accent2:#0d9488;--accentsoft:#ccfbf1;--accentbg:#f0fdfa;
+  --good:#15803d;--goodsoft:#dcfce7;--bad:#b91c1c;--badsoft:#fee2e2;
+  --amber:#b45309;--ambersoft:#fef3c7;--note:#fef9c3;--pres:#1e1b4b;
+}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+
+/* Presenter bar (distinct warm-charcoal + magenta/rose chrome so it never blends with the product UI) */
+#presenter{
+  position:relative;z-index:60;
+  background:#2d0a2e;
+  color:#fce7f3;
+  display:flex;align-items:center;gap:8px;padding:10px 16px;
+  font-size:12px;flex-shrink:0;flex-wrap:wrap;
+  border-bottom:3px solid #ec4899;
+  box-shadow:0 4px 14px rgba(45,10,46,.32);
+}
+#presenter .tag{
+  font-weight:800;letter-spacing:.9px;text-transform:uppercase;
+  color:#2d0a2e;background:#f9a8d4;border-radius:4px;
+  padding:3px 8px;margin-right:6px;font-size:10.5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+#presenter button{
+  background:rgba(255,255,255,.08);color:#fdf2f8;
+  border:1px dashed rgba(249,168,212,.55);border-radius:6px;
+  padding:5px 11px;font-size:12px;cursor:pointer;font-weight:600;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+#presenter button:hover{background:rgba(236,72,153,.28);border-style:solid}
+#presenter button.on{
+  background:#ec4899;color:#fff;border:1px solid #f9a8d4;font-weight:800;
+  box-shadow:0 0 0 2px rgba(236,72,153,.35);
+}
+#presenter .sp{flex:1}
+#presenter .ill{background:#fde68a;color:#78350f;border-radius:99px;padding:3px 10px;font-weight:800;font-size:11px}
+
+/* App Shell */
+#app{flex:1;display:flex;min-height:0}
+#nav{width:230px;background:var(--nav);color:#cbd5e1;flex-shrink:0;display:flex;flex-direction:column;overflow:auto}
+body.mail #nav{display:none}
+.logo{height:52px;display:flex;align-items:center;padding:0 18px;font-weight:800;color:#fff;letter-spacing:.4px;border-bottom:1px solid #1f2937}
+.sec{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#6b7280;padding:16px 18px 6px}
+.ni{padding:9px 18px;font-size:13px;cursor:pointer;border-left:3px solid transparent;display:flex;align-items:center;gap:8px}
+.ni:hover{background:var(--navhover);color:#fff}
+.ni.act{background:rgba(45,212,191,.12);color:#5eead4;border-left-color:#2dd4bf;font-weight:600}
+.badge{background:var(--accent2);color:#fff;font-size:10px;font-weight:700;border-radius:99px;padding:1px 7px}
+
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;flex-shrink:0}
+body.mail .top{display:none}
+.search{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:6px 12px;width:300px;font-size:13px;color:var(--mute)}
+.user{display:flex;align-items:center;gap:12px;font-size:13px}
+.org{background:#f1f5f9;border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-weight:600;font-size:12px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+
+#content{flex:1;overflow:auto;padding:24px 30px}
+body.mail #content{padding:30px;background:#eef1f5}
+
+/* Typography & Buttons */
+h1{font-size:23px;margin:0 0 4px;letter-spacing:-.2px}
+.crumb{font-size:12px;color:var(--mute);margin-bottom:4px}
+.sub{font-size:13px;color:var(--mute)}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#115e59}
+.btn.lg{padding:11px 20px;font-size:14px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #cbd5e1}
+.btn.ghost:hover{background:#f1f5f9}
+.btn.dark{background:#111827;color:#fff}
+.btn.dark:hover{background:#1f2937}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.link{color:var(--accent);font-weight:600;cursor:pointer;font-size:13px;background:none;border:0;padding:0}
+.link:hover{text-decoration:underline}
+
+/* Generic cards & grids */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.banner{border-radius:12px;padding:16px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--accentsoft);border:1px solid #99f6e4}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.m,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.ml{font-size:12px;color:var(--mute);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.mv{font-size:28px;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f1f5f9;font-size:13px;gap:12px}
+.row:last-child{border-bottom:0}
+.tag2{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--accent)}
+
+/* ===== NEW: GUIDED VALUE HUB (STAGED PROGRESSIVE DISCLOSURE) ===== */
+.hub-wrap{max-width:960px;margin:0 auto}
+
+/* Top Progress / Step Bar */
+.stepper{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:8px;margin-bottom:20px;gap:6px;
+}
+.st-tab{
+  flex:1;display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border-radius:9px;border:0;background:transparent;cursor:pointer;
+  text-align:left;color:var(--mute);transition:.15s;
+}
+.st-tab:hover{background:#f8fafc;color:var(--ink)}
+.st-tab.active{background:var(--accentbg);color:var(--ink);box-shadow:inset 0 0 0 1px #99f6e4}
+.st-tab.done .st-num{background:var(--goodsoft);color:var(--good)}
+.st-num{
+  width:26px;height:26px;border-radius:50%;background:#f1f5f9;color:var(--mute);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;
+}
+.st-tab.active .st-num{background:var(--accent);color:#fff}
+.st-title{font-size:13px;font-weight:700;display:block;line-height:1.2}
+.st-sub{font-size:11px;color:var(--mute);display:block;margin-top:2px}
+.st-arrow{color:#cbd5e1;font-size:16px;font-weight:700;flex-shrink:0}
+
+/* Hero Narrative Card (Step 1: Your Results) */
+.hero{
+  background:linear-gradient(120deg,#0f172a 0%,#134e4a 100%);
+  color:#fff;border-radius:16px;padding:28px 30px;margin-bottom:18px;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  box-shadow:0 10px 28px rgba(15,23,42,.12);
+}
+.hero.held{background:linear-gradient(120deg,#451a03 0%,#7c2d12 100%)}
+.hero-kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.9px;color:#5eead4;margin-bottom:8px;display:flex;align-items:center}
+.hero.held .hero-kicker{color:#fdba74}
+.hero h2{margin:0 0 8px;font-size:26px;line-height:1.2;letter-spacing:-.3px}
+.hero p{margin:0;font-size:14px;color:#cbd5e1;line-height:1.55;max-width:560px}
+.hero-actions{display:flex;flex-direction:column;gap:8px;min-width:220px}
+.hero .btn{background:#14b8a6;color:#042f2e;font-weight:800;justify-content:center}
+.hero .btn:hover{background:#2dd4bf}
+.hero .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28);justify-content:center}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.18)}
+
+/* 3 Big Headline KPIs */
+.kpi-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.kpi-big{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.kpi-big.bad{border-color:#fca5a5;background:#fef2f2}
+.kpi-big .lbl{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.kpi-big .num{font-size:34px;font-weight:800;letter-spacing:-.6px;line-height:1}
+.kpi-big.bad .num{color:var(--bad)}
+.kpi-big .cap{font-size:12px;color:var(--mute);margin-top:8px;display:flex;align-items:center;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.pill.ok{background:var(--goodsoft);color:var(--good)}
+.pill.bad{background:var(--badsoft);color:var(--bad)}
+.pill.rec{background:#ede9fe;color:#6d28d9}
+
+/* Progressive Disclosure Accordion */
+.drawer-toggle{
+  width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:18px;
+}
+.drawer-toggle:hover{background:#f8fafc}
+.drawer-body{display:none;margin-top:-12px;margin-bottom:18px;background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:18px}
+.drawer-body.open{display:block}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.mini-k{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.mini-k .l{font-size:11.5px;color:var(--mute);font-weight:600}
+.mini-k .v{font-size:20px;font-weight:800;margin-top:4px}
+
+/* Fix list (Below the line) */
+.fix-card{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.fix{counter-reset:f;margin:8px 0 0;padding:0;list-style:none}
+.fix li{counter-increment:f;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #ffedd5;font-size:13.5px;line-height:1.45;align-items:center}
+.fix li:last-child{border-bottom:0}
+.fix li:before{content:counter(f);background:#ea580c;color:#fff;font-weight:800;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px}
+
+/* Step Footer CTA */
+.step-next{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin-top:8px;
+}
+
+/* Step 2: Spotlight Hero Card */
+.spot-card{
+  background:#fff;border:2px solid var(--accent);border-radius:14px;padding:24px 26px;margin-bottom:16px;
+  display:grid;grid-template-columns:1.35fr 1fr;gap:24px;align-items:center;
+}
+.because{
+  display:inline-flex;align-items:center;gap:6px;background:var(--accentsoft);color:var(--accent);
+  font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:10px;
+}
+.spot-side{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.spot-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.spot-row:last-child{border-bottom:0}
+
+/* Modals */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:50}
+.ov.show{display:flex}
+.modal{background:#fff;width:500px;max-width:92vw;border-radius:14px;padding:24px;box-shadow:0 25px 60px rgba(0,0,0,.35)}
+.modal h2{margin:0 0 6px;font-size:20px}
+.modal label{font-size:12px;font-weight:700;display:block;margin-top:12px}
+.modal input,.modal select{width:100%;padding:9px 11px;margin-top:5px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px}
+.modal .acts{display:flex;gap:10px;margin-top:18px;justify-content:flex-end}
+.paste{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6;margin:12px 0;white-space:pre-line}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.step:last-child{border-bottom:0}
+.sn{background:var(--accentsoft);color:var(--accent);font-weight:800;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* Email Views */
+.mailwrap{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.chrome{background:#f1f5f9;border-bottom:1px solid var(--line);padding:10px 18px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+.meta{padding:16px 22px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.7}
+.mbody{padding:22px;font-size:14px;line-height:1.65}
+.mbody .big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.mbody .k{border:1px solid var(--line);border-radius:8px;padding:12px}
+.mbody .k b{display:block;font-size:22px}
+.mbody .k span{font-size:12px;color:var(--mute)}
+.foot{font-size:11.5px;color:var(--mute);border-top:1px solid var(--line);padding:14px 22px;line-height:1.6}
+
+/* Inline info tooltip (pink presenter style) */
+.info-tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:5px;background:#db2777;color:#fff;font-size:10px;font-weight:800;cursor:help;margin-left:6px;vertical-align:middle;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;box-shadow:0 1px 4px rgba(219,39,119,.35)}
+.info-tip .tip-box{display:none;position:absolute;bottom:135%;left:50%;transform:translateX(-50%);width:265px;background:#fff5f9;color:#2d0a2e;border:2px dashed #db2777;font-size:11.5px;font-weight:500;line-height:1.45;padding:9px 11px;border-radius:8px;box-shadow:0 12px 28px rgba(45,10,46,.28);z-index:100;text-align:left;pointer-events:none;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.info-tip:hover .tip-box,.info-tip:focus .tip-box{display:block}
+.info-tip .tip-box::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border-width:6px;border-style:solid;border-color:#db2777 transparent transparent transparent}
+
+
+/* Chameleon Floating Launcher */
+.chm-launcher{
+  position:fixed;right:88px;bottom:24px;z-index:45;
+  background:#0f766e;color:#fff;border:0;border-radius:99px;
+  padding:11px 18px;font-size:13px;font-weight:700;cursor:pointer;
+  box-shadow:0 8px 24px rgba(15,118,110,.35);display:inline-flex;align-items:center;gap:8px;
+}
+.chm-launcher:hover{background:#115e59;transform:translateY(-1px)}
+.chm-launcher .dot{width:8px;height:8px;border-radius:50%;background:#5eead4}
+body.mail .chm-launcher{display:none}
+
+/* Chameleon Multi-Step Modal Overlay (sits directly over the real Dashboard) */
+.chm-backdrop{
+  position:fixed;inset:0;top:48px;background:rgba(15,23,42,.58);
+  z-index:48;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;
+}
+.chm-modal{
+  background:#f8fafc;width:960px;max-width:96vw;max-height:86vh;overflow:auto;
+  border-radius:16px;padding:24px 28px;box-shadow:0 28px 70px rgba(0,0,0,.42);
+  border:1px solid #cbd5e1;position:relative;
+}
+.chm-modal-close{
+  position:absolute;top:16px;right:18px;background:#e2e8f0;color:#334155;
+  border:0;border-radius:50%;width:30px;height:30px;font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.chm-modal-close:hover{background:#cbd5e1}
+.chm-pill{
+  display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.7px;color:#9d174d;background:#fff5f9;
+  border:1.5px dashed #db2777;border-radius:6px;
+  padding:3px 9px;margin-bottom:6px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+
+/* Presenter Pins & Popover (distinct magenta + monospace sticky-note style) */
+.pin{
+  display:none;background:#db2777;color:#fff;border:2px solid #fff;
+  box-shadow:0 2px 8px rgba(219,39,119,.45);width:24px;height:24px;
+  border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;
+  align-items:center;justify-content:center;padding:0;margin-left:8px;
+  flex-shrink:0;vertical-align:middle;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+.pin:hover{background:#be185d;transform:scale(1.06)}
+body.notes .pin{display:inline-flex}
+body:not(.notes) .chm-pill,body:not(.notes) .info-tip{display:none}
+#pop{
+  position:fixed;right:20px;bottom:20px;width:360px;
+  background:#fff5f9;border:2px dashed #db2777;border-radius:10px;
+  box-shadow:0 16px 42px rgba(45,10,46,.32);padding:18px 18px 16px;
+  display:none;z-index:200;font-size:13px;line-height:1.5;color:#2d0a2e;
+}
+#pop.show{display:block}
+#pop h4{
+  margin:0 0 10px;font-size:14px;color:#9d174d;padding-right:24px;
+  border-bottom:1px solid #fbcfe8;padding-bottom:6px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+#pop .r{margin-bottom:8px}
+#pop .r b{
+  display:block;font-size:10px;text-transform:uppercase;letter-spacing:.7px;
+  color:#db2777;margin-bottom:2px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+}
+#pop .v{background:#fef08a;color:#713f12;border-left:3px solid #ca8a04;border-radius:4px;padding:6px 8px}
+#pop .x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:20px;cursor:pointer;color:#9d174d}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#111827;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;display:none;z-index:300}
+#toast.show{display:block}
+
+/* Patch AI Floating Console Widget (bottom-right corner) */
+.patch-fab{
+  position:fixed;right:22px;bottom:20px;z-index:49;
+  width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);
+  color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(37,99,235,.4);transition:transform .15s;
+}
+.patch-fab:hover{transform:translateY(-2px) scale(1.04)}
+.patch-fab .p-dot{
+  position:absolute;top:2px;right:2px;width:12px;height:12px;
+  border-radius:50%;background:#22c55e;border:2px solid #fff;
+}
+.patch-drawer{
+  position:fixed;right:22px;bottom:80px;width:330px;max-width:92vw;
+  background:#fff;border:1px solid #cbd5e1;border-radius:14px;
+  box-shadow:0 18px 46px rgba(15,23,42,.26);z-index:55;
+  display:none;flex-direction:column;overflow:hidden;
+}
+.patch-drawer.open{display:flex}
+.patch-hdr{
+  background:linear-gradient(135deg,#1e3a8a 0%,#312e81 100%);
+  color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;
+}
+.patch-hdr h4{margin:0;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.patch-hdr span{font-size:11px;color:#c7d2fe;display:block;margin-top:2px}
+.patch-hdr button{background:none;border:0;color:#e0e7ff;font-size:20px;cursor:pointer;line-height:1;padding:0 2px}
+.patch-body{padding:14px;font-size:12.5px;line-height:1.45;color:#1e293b;background:#f8fafc;max-height:260px;overflow:auto}
+.patch-msg{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.patch-msg.user{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a;margin-left:24px}
+.patch-chip{
+  display:block;width:100%;text-align:left;background:#fff;border:1px solid #cbd5e1;
+  border-radius:8px;padding:7px 10px;font-size:12px;color:#2563eb;font-weight:600;
+  cursor:pointer;margin-top:6px;
+}
+.patch-chip:hover{background:#eff6ff;border-color:#93c5fd}
+.patch-input-row{display:flex;border-top:1px solid #e2e8f0;background:#fff;padding:8px 10px;gap:6px}
+.patch-input-row input{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;font-size:12.5px;outline:none}
+.patch-input-row button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+body.mail .patch-fab,body.mail .patch-drawer{display:none}
+
+</style>
+</head>
+<body class="notes">
+<div id="presenter"></div>
+<div id="app">
+  <aside id="nav"></aside>
+  <div id="main">
+    <header class="top">
+      <div class="search">Search devices, policies, Worklets</div>
+      <div class="user"><span class="org">Brightwater Group</span><span style="color:var(--mute)">Priya Nair</span><div class="av">PN</div></div>
+    </header>
+    <div id="content"></div>
+  </div>
+</div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<div id="pop"></div>
+<div id="toast"></div>
+<button class="patch-fab" id="patchFab" title="Patch AI" aria-label="Open Patch AI">✦<span class="p-dot"></span></button>
+<div class="patch-drawer" id="patchDrawer" aria-label="Patch AI Assistant">
+  <div class="patch-hdr">
+    <div>
+      <h4>✦ Patch AI</h4>
+      <span>Automox Assistant · Console live context</span>
+    </div>
+    <button id="patchClose" aria-label="Close Patch AI">×</button>
+  </div>
+  <div class="patch-body" id="patchBody">
+    <div class="patch-msg">Hi Priya! I can check your live devices, pending patches, reboots, policy failures, and Worklet catalog.</div>
+    <button class="patch-chip" data-patchq="Which devices haven't checked in over the last 7 days?">“Which devices haven’t checked in over the last 7 days?”</button>
+    <button class="patch-chip" data-patchq="What patches or reboots are still pending on Windows devices?">“What patches or reboots are still pending on Windows devices?”</button>
+    <button class="patch-chip" data-patchq="Find a Worklet to audit local admin accounts on Windows">“Find a Worklet to audit local admin accounts on Windows”</button>
+  </div>
+  <div class="patch-input-row">
+    <input type="text" id="patchInput" placeholder="Ask Patch AI about your environment...">
+    <button id="patchSend">Send</button>
+  </div>
+</div>
+
+
+<script>
+const NOTES = {
+  banner: {t:"Chameleon Embeddable Banner (Segment-targeted)", does:"Placed inline on the existing Dashboard via Chameleon's Builder once an account passes ChurnZero health and usage gates synced through Segment. Surfaces the customer's 90-day outcomes without touching console code.", goes:"Opens the multi-step Chameleon Recap Modal directly over the Dashboard.", moves:"Reports viewed. Summaries copied."},
+  launcher: {t:"Chameleon Launcher widget", does:"A persistent bottom-right button so admins can re-open their quarterly recap anytime right from the Dashboard, without requiring a new navigation tab.", goes:"Re-opens the Chameleon Recap Modal.", moves:"Repeat views. Summaries copied."},
+  hub: {t:"Chameleon multi-step Modal", does:"Overlays the existing Dashboard so no new product route is needed. Leads with 3 headline outcomes so busy IT admins get the takeaway immediately, with the remaining 3 operational metrics one click away.", goes:"Clicking 'View all 6 operational metrics' expands patches applied, policy success, and coverage inline.", moves:"Reports viewed. Summaries copied."},
+  share: {t:"Copy summary for leadership", does:"Primary action on Step 1. Copies four plain-text lines an admin can paste straight into Slack or email—with no login links or device names—so it is safe to forward internally.", goes:"Copy to clipboard", moves:"Clear value story for leadership"},
+  tile: {t:"Turn this on next (Modal Step 2)", does:"Uses Segment account traits to surface one relevant next step: here, third-party patching is active while Worklets are off, so the modal suggests two OS-specific Worklet wins.", goes:"Opens the existing Worklet Learning Path in Automox University.", moves:"Advanced capability adoption."},
+  spotlight: {t:"Capability of the month", does:"Highlights one underused feature inside Step 2 alongside the live walkthrough so customers can explore at their own pace.", goes:"Links to an existing Automox University lesson.", moves:"Advanced capability adoption."},
+  session: {t:"Monthly customer session", does:"A live walkthrough using existing customer education content, giving admins a practical way to see the featured capability in action.", goes:"Webinar registration.", moves:"Engagement. Advanced capability adoption."},
+  audit: {t:"Audit evidence links", does:"Points directly to existing Analytics and Reports pages in the console so admins can pull backup documentation when auditors ask.", goes:"Existing Analytics reports.", moves:"Engagement & value story."},
+  notify: {t:"Notification email (ChurnZero)", does:"Sent only to admins who have not logged in recently. Leaves out links and metrics on purpose, simply letting them know their recap is waiting on the Dashboard.", goes:"No link—the admin logs in through their normal path.", moves:"Weekly logins."},
+  patchai: {t:"Conditional Patch AI nudge (V1)", does:"Uses Chameleon conditional display rules on the Segment traits already feeding this modal to suggest one specific, live-state question for Patch AI—no Segment-to-Patch integration required.", goes:"Copies the prompt so the admin can paste it into the existing Patch AI widget in the bottom-right corner.", moves:"Self-serve troubleshooting. Patch AI adoption."},
+  exec: {t:"Executive brief (ChurnZero)", does:"Outcome-only snapshot for the executive sponsor, copying the admin. Leaves out login links, device names, vulnerability lists, and call offers; replies go to a monitored shared mailbox.", goes:"No link—designed to be read at a glance.", moves:"Exec briefs delivered. Exec contact confirmed.", verify:"Legal/Compliance to confirm postal address and opt-out wording."}
+};
+
+const S = {step:1, hubTab:1, notes:true, held:false, detailsOpen:false, n:0};
+const $ = s => document.querySelector(s);
+const STEPS = ["Dashboard","Recap Modal","Share & Audit","Notification email","Executive brief"];
+function pin(k){ S.n++; return `<button class="pin" data-k="${k}" aria-label="Demo note ${S.n}">${S.n}</button>`; }
+
+function navHtml(){
+  const it = (label,go,act,extra) => `<div class="ni ${act?"act":""}" data-go="${go}">${label}${extra||""}</div>`;
+  const onHub = S.step===2||S.step===3;
+  return `<div class="logo">AUTOMOX</div>
+  <div class="sec">Console</div>${it("Dashboard","ov",S.step===1)}${it("Devices","x")}
+  <div class="sec">Automate</div>${it("Policies","x")}${it("Worklet Catalog","x")}${it("Remediations","x")}
+  <div class="sec">Manage</div>${it("Groups","x")}${it("Software","x")}${it("Scheduled Windows","x")}
+  <div class="sec">Insights</div>${it("Analytics","x")}${it("Reports","x")}`;
+}
+
+function presenterHtml(){
+  return `<span class="tag">Presenter view</span>` + STEPS.map((s,i)=>`<button data-step="${i+1}" class="${S.step===i+1?"on":""}">${i+1} ${s}</button>`).join("") +
+   `<span class="sp"></span><button id="tn" class="${S.notes?"on":""}">Demo notes: ${S.notes?"on":"off"}</button><span class="ill">Illustrative data</span>`;
+}
+
+function overviewHtml(){
+  return `
+  <div style="max-width:1060px;margin:0 auto">
+    <!-- Chameleon Gate-Triggered Banner -->
+    <div style="background:linear-gradient(115deg,#0f172a 0%,#115e59 100%);color:#fff;border-radius:14px;padding:22px 26px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 8px 24px rgba(15,23,42,.12);border:1px solid #0d9488">
+      <div style="max-width:640px">
+        <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(45,212,191,.16);color:#5eead4;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:3px 10px;border-radius:99px;margin-bottom:8px">
+          Q4 Recap Ready
+        </div>
+        <h2 style="margin:0 0 6px;font-size:21px;letter-spacing:-.2px">Your 90-day Automox recap is ready (96.1% avg. compliance)</h2>
+        <p style="margin:0;font-size:13.5px;color:#cbd5e1;line-height:1.5">See the <strong>1,428 vulnerabilities remediated</strong> and <strong>~182 hours saved</strong> this quarter, plus a 4-line summary ready to share with your CIO.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn lg" style="background:#14b8a6;color:#042f2e;font-weight:800" data-go="hub">Open Q4 Recap →</button>
+        ${pin("banner")}
+      </div>
+    </div>
+
+    <!-- Real Automox Console Dashboard Header -->
+    <div class="head" style="margin-bottom:14px">
+      <div>
+        <div class="crumb">Console / Dashboard</div>
+        <h1>Dashboard</h1>
+      </div>
+      <div class="sub">Organization: <strong>Brightwater Group</strong> · Last updated today, 2:15 PM</div>
+    </div>
+
+    <!-- 4 Real Automox Status Tiles -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px">
+      <div class="m">
+        <div class="ml"><span>Compliant Devices (today)</span><span class="pill ok">95.4%</span></div>
+        <div class="mv">1,146</div>
+        <div class="sub" style="margin-top:6px">of 1,201 managed devices</div>
+      </div>
+      <div class="m">
+        <div class="ml"><span>Policies Executed</span></div>
+        <div class="mv">42</div>
+        <div class="sub" style="margin-top:6px">Last 7 days</div>
+      </div>
+      <div class="m">
+        <div class="ml"><span>Available Updates</span></div>
+        <div class="mv">128</div>
+        <div class="sub" style="margin-top:6px">Exposed in last 7 days</div>
+      </div>
+      <div class="m">
+        <div class="ml"><span>New Devices</span></div>
+        <div class="mv">14</div>
+        <div class="sub" style="margin-top:6px">Added in last 7 days</div>
+      </div>
+    </div>
+
+    <!-- Environment by OS + Device Troubleshooting + Scheduled Policies -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="margin:0;font-size:15px">Environment by OS</h3>
+          <span class="sub">1,201 total devices</span>
+        </div>
+        <div class="row"><span><strong>Windows</strong></span><span>842 devices (70.1%)</span></div>
+        <div class="row"><span><strong>macOS</strong></span><span>264 devices (22.0%)</span></div>
+        <div class="row"><span><strong>Linux</strong></span><span>95 devices (7.9%)</span></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="margin:0;font-size:15px">Device Troubleshooting</h3>
+          <span class="sub">Action needed</span>
+        </div>
+        <div class="row"><span>Needs restart</span><span class="pill" style="background:#fef3c7;color:#b45309">29 devices</span></div>
+        <div class="row"><span>Disconnected (&gt; 7 days)</span><span class="sub">18 devices</span></div>
+        <div class="row"><span>Pending manual approval</span><span class="sub">0 devices</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0;font-size:15px">Scheduled Policies (Next 48 Hours)</h3>
+        <span class="sub">Local time (CST)</span>
+      </div>
+      <div class="row"><span><strong>Critical Windows OS Patching</strong> · Patch Policy</span><span class="sub">Tomorrow, 2:00 AM · 842 devices</span></div>
+      <div class="row"><span><strong>Third-Party Browser &amp; App Updates</strong> · Patch Policy</span><span class="sub">Tomorrow, 3:00 AM · 1,106 devices</span></div>
+      <div class="row"><span><strong>macOS Rapid Security Responses</strong> · Patch Policy</span><span class="sub">Mon, 1:00 AM · 264 devices</span></div>
+    </div>
+  </div>`;
+}
+
+function stepperHtml(){
+  const t = [
+    [1,"Your Results","90-day headline"],
+    [2,"What to Try Next","1 recommended win"],
+    [3,"Share & Audit","CIO summary & exports"]
+  ];
+  return `<div class="stepper">` + t.map((x,i) => {
+    const act = S.hubTab===x[0];
+    const done = S.hubTab>x[0];
+    return `<button class="st-tab ${act?"active":""} ${done?"done":""}" data-tab="${x[0]}">
+      <span class="st-num">${done?"✓":x[0]}</span>
+      <span><span class="st-title">${x[1]}</span><span class="st-sub">${x[2]}</span></span>
+    </button>` + (i<2?`<span class="st-arrow">›</span>`:"");
+  }).join("") + `</div>`;
+}
+
+function hubTab1(){
+  const hero = `<div class="hero">
+        <div>
+          <div class="hero-kicker">Q4 Outcome Recap • Last 90 Days ${pin("hub")}</div>
+          <h2>Patching is ahead of target at 96.1% compliant</h2>
+          <p>Automox applied 8,940 patches and closed 1,428 vulnerabilities across 1,201 devices, saving an estimated 182 hours of manual work.</p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn lg" id="sharebtn">Copy Summary for CIO ${pin("share")}</button>
+          <button class="btn ghost" data-tab="2">See 1 Recommended Next Step →</button>
+        </div>
+      </div>`;
+
+  const fixBox = "";
+
+  const kpis = `<div class="kpi-3">
+        <div class="kpi-big"><div class="lbl">Patch compliance</div><div class="num">96.1%</div><div class="cap"><span class="pill ok">✓ Ahead of 95% target</span></div></div>
+        <div class="kpi-big"><div class="lbl">Vulnerabilities remediated</div><div class="num">1,428</div><div class="cap"><span class="pill ok">✓ 8,940 patches applied</span></div></div>
+        <div class="kpi-big"><div class="lbl"><span>Estimated time saved <span class="info-tip" tabindex="0">i<span class="tip-box">In production, this tooltip would show the approved formula and assumptions behind estimated hours saved.</span></span></span></div><div class="num">182 hrs</div><div class="cap">≈ 4.5 FTE weeks automated</div></div>
+      </div>`;
+
+  const openCls = S.detailsOpen ? "open" : "";
+  const extraMetrics = `<div class="mini-grid">
+        <div class="mini-k"><div class="l">Patches applied</div><div class="v">8,940</div></div>
+        <div class="mini-k"><div class="l">Policy success rate</div><div class="v">98.3%</div></div>
+        <div class="mini-k"><div class="l">Device coverage</div><div class="v">98.6%</div></div>
+      </div>`;
+
+  return `${hero}${fixBox}${kpis}
+    <button class="drawer-toggle" id="togDetails">
+      <span>${S.detailsOpen?"▾":"▸"} View all 6 operational metrics (patches applied, policy success, coverage)</span>
+      <span class="sub" style="font-weight:500">${S.detailsOpen?"Hide detail":"Show detail"}</span>
+    </button>
+    <div class="drawer-body ${openCls}">
+      ${extraMetrics}
+      <div class="sub">Want full 1-year history for an audit? Jump to <button class="link" data-tab="3">Step 3: Share & Audit →</button></div>
+    </div>
+    <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:13px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="font-size:13px;line-height:1.45;color:#115e59">
+        <strong>Want to close the gap on device coverage (98.6%)?</strong> ${pin("patchai")}<br>
+        <span style="color:#0f766e">Ask Patch AI: <em>“Which devices haven’t checked in over the last 7 days?”</em></span>
+      </div>
+      <button class="btn ghost" id="copyPatchPrompt" style="padding:7px 13px;font-size:12.5px;border-color:#5eead4;color:#0f766e">Copy prompt for Patch AI</button>
+    </div>
+    <div class="step-next">
+      <div><strong>Next up:</strong> We spotted one unused feature that fits your current setup.</div>
+      <button class="btn" data-tab="2">Step 2: What to Try Next →</button>
+    </div>`;
+}
+
+function hubTab2(){
+  return `<div class="spot-card">
+    <div>
+      <div class="because">★ Recommended for Brightwater Group ${pin("tile")}</div>
+      <h2 style="margin:0 0 8px;font-size:22px">Turn on Worklets next</h2>
+      <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#374151">
+        You already automate <strong>third-party patching</strong> across 1,201 devices, but <strong>Worklets are turned off</strong>.
+        With <strong>842 Windows</strong> and <strong>264 macOS</strong> endpoints, teams with a similar setup often start with:
+      </p>
+      <ul style="margin:0 0 16px;padding-left:18px;font-size:13.5px;line-height:1.6;color:#374151">
+        <li><strong>Automated BitLocker &amp; FileVault status checks</strong> before audits</li>
+        <li><strong>Stale local-admin cleanup</strong> on Windows workstations</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn lg" data-toast="Opens the Worklet Learning Path in Automox University">Start the Worklet Path</button>
+        <button class="btn ghost" data-toast="Dismissed for this quarter">Not right now</button>
+      </div>
+    </div>
+    <div class="spot-side">
+      <div class="tag2" style="margin-bottom:8px">Also new this month</div>
+      <div class="spot-row">
+        <div><strong>Scheduled reporting</strong> ${pin("spotlight")}<div class="sub" style="margin-top:2px">Auto-send this recap to your team every quarter.</div></div>
+        <button class="link" data-toast="Opens the lesson in Automox University">Watch →</button>
+      </div>
+      <div class="spot-row">
+        <div><strong>Monthly customer session</strong> ${pin("session")}<div class="sub" style="margin-top:2px">Live walkthrough of scheduled reporting.</div></div>
+        <button class="link" data-toast="Opens webinar registration">Reserve →</button>
+      </div>
+    </div>
+  </div>
+  <div class="step-next">
+    <button class="btn ghost" data-tab="1">← Back to Results</button>
+    <button class="btn" data-tab="3">Step 3: Share & Audit →</button>
+  </div>`;
+}
+
+function hubTab3(){
+  const held = S.held;
+  return `<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:16px">
+    <div class="card">
+      <h3><span>Share with leadership</span>${pin("share")}</h3>
+      <p class="sub" style="margin:0 0 12px">Copy a 4-line recap into Slack or email. It leaves out login links and device names so it is safe to forward.</p>
+      <div class="paste" style="margin:0 0 14px">${held ? "Summary paused until the 3 items on Step 1 are fixed." : "Automox, last 90 days\nPatch compliance: 96.1%\nPatches applied: 8,940. Vulnerabilities remediated: 1,428.\nEstimated manual work avoided: about 182 hours."}</div>
+      ${held ? `<button class="btn ghost" disabled>Summary paused until fixed</button>` : `<button class="btn" id="copyInline">Copy to clipboard</button>`}
+      <div class="sub" style="margin-top:12px">Executive recipient: <strong>Jordan Lee, CIO</strong> · <button class="link" data-toast="Opens contact settings">Change</button><br><span style="color:#475569">Only sent after you confirm or enable quarterly auto-send.</span></div>
+    </div>
+    <div class="card">
+      <h3><span>Audit evidence & exports</span>${pin("audit")}</h3>
+      <p class="sub" style="margin:0 0 10px">Direct links to the underlying reports auditors usually ask for:</p>
+      <div class="row"><span>Patch history (last 90 days)</span><button class="link" data-toast="Opens existing Analytics report">Open →</button></div>
+      <div class="row"><span>Policy coverage by group</span><button class="link" data-toast="Opens existing Analytics report">Open →</button></div>
+      <div class="row"><span>Remediation record</span><button class="link" data-toast="Opens existing Analytics report">Open →</button></div>
+    </div>
+  </div>
+  <div class="step-next">
+    <button class="btn ghost" data-tab="2">← Back to What to Try Next</button>
+    <button class="btn dark" data-go="ov">Close recap</button>
+  </div>`;
+}
+
+function hubHtml(){
+  const body = S.hubTab===1 ? hubTab1() : (S.hubTab===2 ? hubTab2() : hubTab3());
+  return `${overviewHtml()}
+  <div class="chm-backdrop" id="chmBackdrop">
+    <div class="chm-modal">
+      <button class="chm-modal-close" data-go="ov" aria-label="Close recap modal">×</button>
+      <div class="head" style="margin-bottom:14px;padding-right:36px">
+        <div>
+          <span class="chm-pill">Chameleon native modal</span>
+          <h1>Q4 Quarterly Value Recap</h1>
+        </div>
+        <div class="sub">Last 90 days · Brightwater Group</div>
+      </div>
+      ${stepperHtml()}
+      ${body}
+    </div>
+  </div>`;
+}
+
+function mailFrame(inner, right){
+  return `<div class="mailwrap"><div class="chrome"><span><b>Inbox</b></span><span>${right}</span></div>${inner}</div>`;
+}
+function notifyHtml(){
+  return mailFrame(`<div class="meta"><div><b>From:</b> Automox Digital Success</div><div><b>To:</b> Priya Nair</div><div><b>Subject:</b> Your quarterly outcome summary is ready ${pin("notify")}</div></div>
+  <div class="mbody"><p style="margin-top:0">Hi Priya,</p><p>Your quarterly outcome summary for the last 90 days is ready in the Automox console, right on your Dashboard (look for the Q4 Recap banner at the top or the button in the bottom-right corner).</p><p>It covers patch compliance, patches applied, vulnerabilities remediated, estimated time saved, policy success and coverage. You can copy a short version to share with your leadership from the same page.</p><p>We keep links and results out of this email on purpose. Go to the console as you normally do.</p><p>Questions? Reply to this email and a person will read it.</p><p style="margin-bottom:0;color:#4b5563">Automox Digital Success</p></div>
+  <div class="foot">Sent to admins on the Brightwater Group account. [Automox postal address]. Manage email preferences or opt out.</div>`, "Sent quarterly, only to admins who have not logged in lately");
+}
+function execHtml(){
+  return mailFrame(`<div class="meta"><div><b>From:</b> Automox Digital Success</div><div><b>To:</b> Jordan Lee, CIO</div><div><b>Cc:</b> Priya Nair</div><div><b>Subject:</b> What Automox handled for your team this quarter ${pin("exec")}</div></div>
+  <div class="mbody"><p style="margin-top:0">Hi Jordan,</p><p>Here is a snapshot of what Automox handled for Brightwater Group over the last 90 days.</p>
+  <div class="big"><div class="k"><b>96.1%</b><span>Patch compliance</span></div><div class="k"><b>8,940</b><span>Patches applied</span></div><div class="k"><b>1,428</b><span>Vulnerabilities remediated</span></div><div class="k"><b>About 182 hrs</b><span>Estimated manual work avoided</span></div></div>
+  <p>Priya has the full detail in the console. You do not need to log in to see this summary.</p><p>If you have questions, reply to this email and a person will read it.</p><p style="margin-bottom:0;color:#4b5563">Automox Digital Success</p></div>
+  <div class="foot">You are receiving this as the executive contact for the Brightwater Group account. [Automox postal address]. Manage email preferences or opt out.</div>`, "Sent quarterly when the account passes the gate");
+}
+
+function shareModal(){
+  S.n=0;
+  return `<h2>Copy summary for leadership ${pin("share")}</h2><div class="sub">Paste this into your own email or chat. It leaves out links and device details.</div>
+  <div class="paste">Automox, last 90 days
+Patch compliance: 96.1%
+Patches applied: 8,940. Vulnerabilities remediated: 1,428.
+Estimated manual work avoided: about 182 hours.</div>
+  <div class="sub">Jordan Lee, CIO, also receives a short brief by email each quarter. <button class="link" data-toast="Opens the contact settings">Change</button></div>
+  <div class="acts"><button class="btn ghost" data-close="1">Close</button><button class="btn" id="copyit">Copy to clipboard</button></div>`;
+}
+
+function render(){
+  S.n=0;
+  document.body.classList.toggle("mail", S.step===4||S.step===5);
+  document.body.classList.toggle("notes", S.notes);
+  $("#presenter").innerHTML = presenterHtml();
+  $("#nav").innerHTML = navHtml();
+  let html = "";
+  if(S.step===1) html = overviewHtml();
+  else if(S.step===4) html = notifyHtml();
+  else if(S.step===5) html = execHtml();
+  else html = hubHtml();
+  $("#content").innerHTML = html + (S.step===1 ? `<button class="chm-launcher" data-go="hub"><span class="dot"></span>Q4 Recap</button>${pin("launcher")}` : "");
+}
+function openModal(html){ $("#modal").innerHTML = html; $("#ov").classList.add("show"); }
+function closeModal(){ $("#ov").classList.remove("show"); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("show"),2200); }
+function showNote(k){
+  const n = NOTES[k]; if(!n) return;
+  $("#pop").innerHTML = `<button class="x" id="px">×</button><h4>${n.t}</h4>
+   <div class="r"><b>What it does</b>${n.does}</div><div class="r"><b>Where it goes</b>${n.goes}</div><div class="r"><b>What it moves</b>${n.moves}</div>
+   ${n.verify?`<div class="r"><b>To verify</b><div class="v">${n.verify}</div></div>`:""}`;
+  $("#pop").classList.add("show");
+}
+function hideNote(){ $("#pop").classList.remove("show"); }
+
+function setStep(n){
+  S.step = Math.max(1,Math.min(5,n));
+  S.held = false;
+  if(S.step===2) S.hubTab = 1;
+  if(S.step===3) S.hubTab = 3;
+  closeModal(); hideNote();
+  render();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target;
+  if(t.closest("#pop") && !t.closest(".x")) return;
+  const pn = t.closest(".pin"); if(pn){ showNote(pn.dataset.k); return; }
+  if(t.id==="px"){ hideNote(); return; }
+  if(t.dataset.step){ setStep(+t.dataset.step); return; }
+  const tb = t.closest("[data-tab]"); if(tb){ S.hubTab = +tb.dataset.tab; render(); return; }
+  if(t.id==="togDetails" || t.closest("#togDetails")){ S.detailsOpen = !S.detailsOpen; render(); return; }
+  if(t.id==="tn"){ S.notes=!S.notes; render(); if(!S.notes) hideNote(); return; }
+  if(t.dataset.close){ closeModal(); return; }
+  if(t.id==="sharebtn"){ openModal(shareModal()); return; }
+  if(t.id==="copyPatchPrompt"){
+    const q = "Which devices haven't checked in over the last 7 days?";
+    try{ navigator.clipboard.writeText(q); }catch(_){}
+    $("#patchDrawer").classList.add("open");
+    $("#patchInput").value = q;
+    $("#patchInput").focus();
+    toast("Prompt copied & ready in Patch AI");
+    return;
+  }
+  if(t.id==="patchFab" || t.closest("#patchFab")){
+    $("#patchDrawer").classList.toggle("open");
+    return;
+  }
+  if(t.id==="patchClose"){
+    $("#patchDrawer").classList.remove("open");
+    return;
+  }
+  const pq = t.closest("[data-patchq]");
+  if(pq){
+    const q = pq.dataset.patchq;
+    const b = $("#patchBody");
+    b.insertAdjacentHTML("beforeend", `<div class="patch-msg user">${q}</div><div class="patch-msg"><strong>Illustrative demo response:</strong> Checking live environment... 18 devices have not checked in for over 7 days (12 Windows, 4 macOS, 2 Linux). Want to filter them on the Devices page?</div>`);
+    b.scrollTop = b.scrollHeight;
+    return;
+  }
+  if(t.id==="patchSend"){
+    const inp = $("#patchInput");
+    const q = inp.value.trim();
+    if(!q) return;
+    const b = $("#patchBody");
+    b.insertAdjacentHTML("beforeend", `<div class="patch-msg user">${q}</div><div class="patch-msg"><strong>Illustrative demo response:</strong> Patch AI checks your live policies, endpoints, and Worklet catalog (role-based access) to answer this question directly in the console.</div>`);
+    inp.value = "";
+    b.scrollTop = b.scrollHeight;
+    return;
+  }
+  if(t.id==="copyit" || t.id==="copyInline"){
+    const el = t.id==="copyInline" ? document.querySelector("#content .paste") : document.querySelector("#modal .paste");
+    try{ navigator.clipboard.writeText(el.textContent); }catch(_){}
+    toast("Copied to clipboard");
+    return;
+  }
+  const go = t.closest("[data-go]");
+  if(go){ const g=go.dataset.go; if(g==="hub") setStep(2); else if(g==="ov") setStep(1); else toast("Not part of this demo"); return; }
+  const ts = t.closest("[data-toast]"); if(ts){ toast(ts.dataset.toast); return; }
+});
+document.addEventListener("keydown", e => {
+  if(e.key==="ArrowRight") setStep(S.step+1);
+  if(e.key==="ArrowLeft") setStep(S.step-1);
+  if(e.key==="Escape"){ closeModal(); hideNote(); }
+});
+setStep(1);
+</script>
+</body>
+</html>
